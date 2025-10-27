@@ -1,0 +1,107 @@
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter ExtraBold'),
+    local('Inter-ExtraBold'),
+    url('../../public/fonts/Inter/Inter-ExtraBold.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-ExtraBold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter Black'),
+    local('Inter-Black'),
+    url('../../public/fonts/Inter/Inter-Black.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-Black.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter Bold'),
+    local('Inter-Bold'),
+    url('../../public/fonts/Inter/Inter-Bold.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter Regular'),
+    local('Inter-Regular'),
+    url('../../public/fonts/Inter/Inter-Regular.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter Medium'),
+    local('Inter-Medium'),
+    url('../../public/fonts/Inter/Inter-Medium.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter Light'),
+    local('Inter-Light'),
+    url('../../public/fonts/Inter/Inter-Light.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter SemiBold'),
+    local('Inter-SemiBold'),
+    url('../../public/fonts/Inter/Inter-SemiBold.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter ExtraLight'),
+    local('Inter-ExtraLight'),
+    url('../../public/fonts/Inter/Inter-ExtraLight.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-ExtraLight.woff') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    local('Inter Thin'),
+    local('Inter-Thin'),
+    url('../../public/fonts/Inter/Inter-Thin.woff2') format('woff2'),
+    url('../../public/fonts/Inter/Inter-Thin.woff') format('woff');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}

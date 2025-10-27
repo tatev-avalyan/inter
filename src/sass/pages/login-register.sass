@@ -1,0 +1,168 @@
+// -----------------------------------------------------------------------------
+// Login / Register
+// -----------------------------------------------------------------------------
+
+.log-register
+  +Size(100%)
+  display: flex
+  flex-direction: column
+  flex-wrap: wrap
+
+  @media screen and (min-width: 768px)
+    width: 576px
+
+  @media screen and (min-width: 992px)
+    width: 100%
+    flex-wrap: nowrap
+    
+  @media screen and (min-width: 1200px)
+    justify-content: space-between
+
+  .step
+    +TextMain($cTextDisabled)
+    display: flex
+    align-items: center
+    margin-right: 8px
+
+    &--prev
+      color: $cSuccess
+      cursor: pointer
+
+      .step__number
+        background-color: $cBgSuccess
+
+    &--current
+      color: $cTextMain
+
+      .step__number
+        background-color: $cElmNote
+
+    &--next
+      color: $cLabel
+
+      .step__number
+        background-color: $cElmNote
+
+  .step__number
+    +Size(24px)
+    display: inline-flex
+    justify-content: center
+    align-items: center
+    margin-right: 8px
+    padding: 4px 7px
+    background-color: $cElmLight
+    border-radius: 8px
+
+.log-register__header
+  margin: 0 0 20px
+
+.log-register__steps
+  display: flex
+  justify-content: space-between
+
+.log-register__logo
+  width: 100%
+  margin: 0 0 20px
+
+  @media screen and (min-width: 992px)
+    margin: 0 0 50px
+
+  @media screen and (min-width: 1200px)
+    margin: 0 0 100px
+
+  .logo
+    display: flex
+    align-items: center
+
+    img
+      +Size(80px)
+
+      @media screen and (min-width: 992px)
+        +Size(120px)
+
+  .logo__title
+    +TextName()
+    margin: 0 10px
+
+    @media screen and (min-width: 992px)
+      margin: 0 24px
+
+.log-register__title
+  +TextHeader(1)
+  width: 100%
+  margin: 0 0 24px
+
+.log-register__step-number
+  +Typography($height: 24px, $color: $cStyle)
+
+.log-register__form
+  // @media screen and (min-width: 992px)
+  //   margin: 0 0 24px
+
+.log-register__note
+  margin: 0 0 24px
+
+.log-register__question
+  +TextSub()
+  text-align: center
+
+  a
+    color: $cAccent
+    text-decoration: none
+
+    &:hover
+      color: $cAccent
+      text-decoration: underline
+
+.log-register__phone
+  display: none
+  width: 100%
+  max-width: 250px
+
+  @media screen and (min-width: 992px)
+    display: block
+
+  @media screen and (min-width: 1200px)
+    max-width: 100%
+
+  img
+    width: 100%
+
+.log-register__apps
+  display: flex
+  justify-content: space-around
+  position: fixed
+  left: 0
+  bottom: 0
+  z-index: 100
+  width: 100%
+  background-color: $cBase
+  box-shadow: 0 -2px 5px 0 rgba(0,0,0,0.2)
+
+  @media screen and (min-width: 992px)
+    justify-content: center
+    margin: 0 0 20px
+    padding: 0
+    position: static
+    box-shadow: none
+
+.log-register__app-link
+  display: inline-block
+  height: 40px
+  margin: 0 4px
+
+  @media screen and (min-width: 768px)
+    height: 50px
+
+  &:first-child
+    margin-left: 0
+
+  &:last-child
+    margin-right: 0
+
+  img
+    height: 100%
+
+.log-register__powered-by
+  +TextMini()
+  text-align: center

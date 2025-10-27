@@ -1,0 +1,52 @@
+.page
+.page__header
+.page__row
+  width: 100%
+  display: flex
+  flex-wrap: nowrap
+  justify-content: space-between
+  align-items: end
+  margin-bottom: 40px
+
+.page__column
+  // width: 100%
+
+  &--left
+    // max-width: 730px
+    flex-basis: 730px
+
+  &--right
+    // max-width: auto
+    flex-basis: auto
+
+.page__title
+  +TextHeader()
+  margin-bottom: 44px
+
+.page__tabs
+.page__big-button
+  .big-button
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center
+    padding: 20px 42px
+    background-color: $cBase
+    border: 2px dashed $cBase11
+    border-radius: 12px
+    +Transition((border-style, border-color))
+
+    &:hover
+      border: 
+        style: solid
+        color: $cAccent
+
+  .big-button__icon
+    +ResponsiveImg(64px)
+    margin-bottom: 20px
+
+  .big-button__text
+    +TextButton($color: $cAccent)
+    margin: 0
+
+.page__content

@@ -1,0 +1,2400 @@
+@charset "UTF-8"
+
+// -----------------------------------------------------------------------------
+// COMMON
+// -----------------------------------------------------------------------------
+
+// @impoty "./fonts"
+@import "../../public/fonts/Inter/stylesheet"
+@import "./icons"
+@import "./variables"
+@import "./mixins"
+
+// -----------------------------------------------------------------------------
+// COMPONENTS
+// -----------------------------------------------------------------------------
+
+@import "./components/page"
+
+// -----------------------------------------------------------------------------
+// GENERAL (old)
+// -----------------------------------------------------------------------------
+
+*
+  box-sizing: border-box
+
+html
+  overflow-x: hidden
+  margin-right: calc(-1 * (100vw - 100%))
+
+  &.is-hidden
+    overflow: hidden
+    min-height: 100vh
+
+body
+  background: #fff
+  font-family: 'roboto', Arial, Verdana, Tahoma, sans-serif
+  font-size: 18px
+  line-height: 1.3
+  color: #000
+  opacity: 1
+  min-height: 100vh
+
+body._block-scroll
+  overflow-y: hidden
+
+.global-wrapper
+  min-width: 320px
+  min-height: 100vh
+  display: flex
+  flex-direction: column
+  align-items: center
+  background-color: $cBgMain
+  position: relative
+  z-index: 1
+
+  &:before
+    content: ''
+    display: block
+    height: 460px
+    width: 100%
+    background: url(/img/bg/top-bg.png) no-repeat center top
+    background-size: 100% 100%
+    position: absolute
+    top: 0
+    left: 0
+    z-index: -1
+
+.global-wrapper_inner
+  &:before
+    content: ''
+    display: block
+    height: 300px
+    width: 100%
+    background: url(/img/bg/top-2-bg.png) no-repeat center top
+    background-size: 100% 100%
+    position: absolute
+    top: 0
+    left: 0
+    z-index: -1
+
+.global-wrapper--log-register,
+.global-wrapper--payment
+  background: $cBgMain
+
+  &::before
+    display: none
+
+.page-layout
+  display: flex
+  justify-content: center
+  flex-wrap: wrap
+  width: 100%
+  min-height: 100vh
+
+.content-container
+  width: 100%
+
+  @media screen and (min-width: map-get($bp, 'desktop'))
+    max-width: calc(100% / 12*8)
+
+// main
+//   width: 100%
+//   padding: 40px 0 46px
+
+// section, .section-like
+//   display: flex
+//   justify-content: center
+//   width: 100%
+//   padding: 0 15px
+
+ol, ul
+  list-style: none
+  margin-bottom: 0
+
+input
+  // background: none
+  border: 0
+  margin: 0
+  padding: 0
+  outline: none !important
+
+  // &:-internal-autofill-selected
+  //   background-color: transparent !important
+
+*
+  margin: 0
+  padding: 0
+  box-sizing: border-box
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+
+p
+  margin-bottom: 1em
+
+a
+  text-decoration: none
+  color: inherit
+
+\::-webkit-contacts-auto-fill-button
+  visibility: hidden
+  pointer-events: none
+  position: absolute
+  right: 0
+
+body a
+  &:hover, &:active, &:focus
+    text-decoration: none
+    outline: 0
+
+input:focus
+  border: none
+  outline: none
+
+button
+  -webkit-appearance: button
+  cursor: pointer
+  &:focus
+    outline: none
+
+input:-webkit-autofill,
+textarea:-webkit-autofill, 
+select:-webkit-autofill
+  background: none
+
+html input[type="button"]
+  -webkit-appearance: button
+  cursor: pointer
+
+input
+  font-family: inherit
+  font-size: inherit
+  line-height: inherit
+
+  &[type="reset"], 
+  &[type="submit"]
+    -webkit-appearance: button
+    cursor: pointer
+
+  &[type="hidden"]
+    display: none
+
+button, select, textarea
+  font-family: inherit
+  font-size: inherit
+  line-height: inherit
+.text-left
+  text-align: left
+.text-center
+  text-align: center
+.text-right
+  text-align: right
+.text-upper
+  text-transform: uppercase
+.min
+  display: block
+.col-mod-left
+  padding-left: 0
+.col-mod-right
+  padding-right: 0
+
+ul:not([class])
+  margin: 0 0 1em
+  list-style-type: disc
+  padding-left: 15px
+  li
+    margin-bottom: 5px
+    &:last-child
+      margin-bottom: 0
+ol:not([class])
+  margin: 0 0 1em
+  padding-left: 15px
+  list-style-type: decimal
+  li
+    margin-bottom: 5px
+    &:last-child
+      margin-bottom: 0
+.main-btn
+  display: inline-block
+  min-width: 200px
+  height: 60px
+  line-height: 60px
+  background-color: #ff0713
+  box-shadow: 0 8px 16.7px 1.3px rgba(0, 0, 0, 0.13)
+  border-radius: 10px
+  font-size: 1.125rem
+  font-weight: 700
+  padding: 0 1em
+  color: #fff
+  text-align: center
+  transition: background-color .3s
+  white-space: nowrap
+  z-index: 1
+  &:hover
+    background-color: darken(#ff0713, 10%)
+  &:active
+    box-shadow: inset 1px 2px darken(#ff0713, 30%)
+    border-top: 1px solid darken(#ff0713, 30%)
+.dark-btn
+  display: inline-block
+  min-width: 200px
+  height: 60px
+  line-height: 60px
+  background-color: #4a4a4a
+  box-shadow: 0 8px 16.7px 1.3px rgba(0, 0, 0, 0.13)
+  border-radius: 10px
+  font-size: 1.125rem
+  font-weight: 700
+  padding: 0 1em
+  color: #fff
+  text-align: center
+  transition: background-color .3s
+  white-space: nowrap
+  z-index: 1
+  &:hover
+    background-color: darken(#4a4a4a, 10%)
+  &:active
+    box-shadow: inset 1px 2px darken(#4a4a4a, 30%)
+    border-top: 1px solid darken(#4a4a4a, 30%)
+h1,.main-title
+  font-size: 2.8125rem
+  font-weight: 700
+  line-height: 1.2
+  color: #fff
+  margin-top: 0
+.main-title_mod
+  margin-top: 1em
+  margin-left: .7em
+.main-inner_title
+  margin-bottom: 1em
+  margin-left: .7em
+.section-title
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  font-size: 1.875rem
+  font-weight: 700
+  // color: #fff
+  margin-bottom: .7em
+  [class^="glipf-"]
+  margin-right: .7em
+  position: relative
+  top: 2px
+  &:before
+    color: #FF0713
+.h3
+  font-size: 1.5rem
+  font-weight: 700
+  margin-bottom: .7em
+  [class^="glipf-"]
+  margin-right: .4em
+  &:before
+    color: #FF0713
+.white-title
+  color: #fff
+@media screen and (-webkit-min-device-pixel-ratio:0)
+::i-block-chrome,.row
+  display: block
+::i-block-chrome,.row:after
+  content: ''
+  display: table
+  height: 0
+  clear: both
+
+@media (min-resolution: 0.001dpcm)
+  _: -o-prefocus, body
+  .row
+    display: block
+    &:after
+      content: ''
+      display: table
+      height: 0
+      clear: both
+[class^="col-"]
+      float: left
+
+@media all and (min-width:0\0) and (min-resolution:.001dpcm)
+.row
+  &:after
+    content: ''
+    display: table
+    height: 0
+    clear: both
+
+.wrapper-loader
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  background: #fff
+  z-index: 1000
+
+/*****HEADER*****/
+.ui-header
+  &.is-overflow
+    overflow-y: scroll
+.ui-header_content
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  flex-wrap: wrap
+  justify-content: space-between
+  align-items: center
+  background-color: #f6f6f6
+  border-radius: 0px 0px 35px 35px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.13)
+  padding-right: 1.6em
+// padding: .7em 0
+.head-logo
+  flex: 30% 0 0
+  max-width: 30%
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  // justify-content: space-between
+  img
+    margin-right: 1em
+    max-width: 100%
+.logo-title
+  font-size: 1.5rem
+  font-weight: 600
+.head-nav
+  flex: 1 0 0
+  padding: 0 15px
+.head-menu
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  justify-content: space-between
+  width: 100%
+.head-menu_item
+  position: relative
+  font-size: 1rem
+  padding: 0 .3em
+  &.active
+    pointer-events: none
+    >a
+      color: #FF0713
+    .head-menu_icon
+      span
+        &:before
+          color: #FF0713
+  >a
+    display: block
+    color: #9D9D9D
+    transition: color .3s
+    &:hover
+      color: #FF0713
+      .head-menu_icon
+        span
+          &:before
+            color: #FF0713
+  .head-menu_text
+    position: relative
+    color: #000
+    border-bottom: 1px solid #000
+    padding-right: 15px
+    transition: color .3s,border-bottom-color .3s
+    &:after
+      content: ''
+      display: block
+      width: 10px
+      height: 10px
+      border-right: 1px solid #000
+      border-bottom: 1px solid #000
+      position: absolute
+      top: 0
+      bottom: 0
+      right: 0
+      margin: auto
+      transform: rotate(45deg)
+      transition: border-bottom-color .3s
+.head-menu_icon
+  display: block
+  margin: 0 0 .1em
+  font-size: 2.5rem
+  text-align: center
+  span
+    &:before
+      transition: color .3s
+.head-adress_dropdown
+  position: absolute
+  top: calc(100% + 18px)
+  left: -30px
+  background: white url(/img/bg/city-bg.jpg) no-repeat center bottom
+  background-size: contain
+  border-radius: 0px 0px 35px 35px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.13)
+  padding: 2.7em 2em
+  width: 1015px
+  visibility: hidden
+  transition: visibility .3s
+  z-index: 50
+  .main-btn
+    max-width: 344px
+    width: 100%
+.close-menu_btn
+  display: none
+.head-menu_item-mod
+  cursor: pointer
+  &.is-active
+    .head-menu_text
+      color: #FF0713
+      border-bottom-color: #FF0713
+      &:after
+        border-color: #FF0713
+    .head-menu_icon
+      span
+        &:before
+          color: #FF0713
+    .head-adress_dropdown
+      display: block
+@media only screen and (min-width: 1025px)
+  .head-menu_item-mod
+    &:hover
+      .head-menu_text
+        color: #FF0713
+        border-bottom-color: #FF0713
+        &:after
+          border-color: #FF0713
+      .head-menu_icon
+        span
+          &:before
+            color: #FF0713
+      .head-adress_dropdown
+        visibility: visible
+.head-adress_list
+  margin-bottom: 4em
+.head-adress_item
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  justify-content: space-between
+  align-items: flex-start
+  margin-bottom: 1.75em
+  .adress-title
+    display: block
+    font-size: 1.5rem
+    font-weight: 700
+    margin-bottom: .2em
+  .personal-account
+    font-size: 1.125rem
+    font-weight: 300
+    color: #ff0713
+    strong
+      font-weight: 700
+  .unified-radio
+    margin-right: 1em
+.unified-radio
+  display: inline-block
+  position: relative
+  cursor: pointer
+  font-weight: 400
+  margin-bottom: 0
+  padding-left: 40px
+  input[type="radio"]
+    position: absolute
+    margin-left: -20px
+    display: none
+    &:checked + .radio-text:before
+      opacity: 1
+    // &:checked + .radio-text:after
+    // 	border-color: #41B04B
+    // 	background: #41B04B
+    + .radio-text:before
+      content: ''
+      display: block
+      width: 20px
+      height: 20px
+      background: #FD0713
+      border-radius: 50%
+      position: absolute
+      top: 0
+      left: 0
+      bottom: 0
+      margin: auto
+      opacity: 0
+      // transform: rotate(39deg)
+      transition: opacity .3s
+      z-index: 1
+    + .radio-text:after
+      content: ""
+      display: block
+      width: 20px
+      height: 20px
+      background: #fff
+      border-radius: 50%
+      border: 1.5px solid #ff0713
+      position: absolute
+      top: 0
+      left: 0
+      bottom: 0
+      margin: auto
+      transition: border-color .3s, background .3s
+  .radio-text
+    display: inline-block
+.head-contact
+  font-weight: 300
+  flex: 19% 0 0
+  max-width: 19%
+  text-align: right
+  li
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    align-items: center
+    justify-content: flex-end
+    margin-bottom: .3em
+    &:last-child
+      margin-bottom: 0
+  [class^="glipf-"]
+      margin-right: 7px
+      font-size: 1.2rem
+      color: #FD0713
+  .glipf-user-2
+    position: relative
+    top: 3px
+    margin-right: 3px
+// font-size: 1.4rem
+.head_write-support
+  font-size: .875rem
+  color: #ff0713
+  .text
+    border-bottom: 1px solid #ff0713
+    transition: border-color .3s
+  &:hover
+    .text
+      border-bottom-color: transparent
+.head_phone-number
+  font-size: 1.25rem
+.head-adress_item-remove
+  color: #FD0713
+  cursor: pointer
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  padding-top: 7px
+  transition: color .3s
+  &:hover
+    color: darken(#FD0713, 20%)
+    .glipf-remove
+      &:before
+        color: darken(#FD0713, 20%)
+  .glipf-remove
+    position: relative
+    top: 1px
+    margin-right: 5px
+    &:before
+      transition: color .3s
+
+.hamburger
+  display: none
+  padding: 0
+  cursor: pointer
+  width: 30px
+  height: 20px
+  margin-left: 1em
+  &.is-active
+    .hamburger-inner
+      background: #FF0713
+      &:after,&:before
+        background: #FF0713
+    .hamburger-box
+      &:after
+        opacity: 0
+      &:before
+        opacity: 0
+.hamburger-box
+  display: block
+  position: relative
+  width: 100%
+  height: 100%
+.hamburger-inner
+  background: #FF0713
+  &:after,&:before
+    background: #FF0713
+.hamburger.is-active:hover, .hamburger:hover
+  opacity: 1
+.hamburger-inner, .hamburger-inner:after, .hamburger-inner:before
+  width: 100%
+.hamburger-inner, .hamburger-inner:after, .hamburger-inner:before
+  height: 3px
+.hamburger--spring .hamburger-inner:before
+  top: 7px
+.hamburger--spring .hamburger-inner:after
+  top: 14px
+
+.main-content
+  flex: 1 0 auto
+  padding: 2.5em 0
+  .row-mod
+    height: 100%
+  .left-column
+    flex: 405px 0 0
+    max-width: 405px
+    padding: 0 15px
+    height: 100%
+  .right-column
+    flex: 1 0 0
+    padding: 0 15px
+    height: 100%
+.adress-box
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  flex-direction: column
+  // align-items: center
+  justify-content: center
+  background: url(/img/bg/adress-bg.jpg) no-repeat center top
+  // background-size: 100% 100%
+  min-height: 150px
+  border-radius: 47px
+  padding: .5em 1.5em
+.adress-box_text
+  font-size: 1.875rem
+  font-weight: 700
+  display: block
+  margin-bottom: .3em
+.adress-box_personal-account
+  font-size: 1.5rem
+  font-weight: 300
+  color: #ff0713
+  strong
+    font-weight: 700
+.main_left-column
+  flex: 435px 0 0
+  max-width: 435px
+  padding: 0 15px
+.main_right-column
+  flex: 1 0 0
+  max-width: calc(100% - 435px)
+  padding: 0 15px
+.main-content_panel
+  margin-bottom: 2.1em
+.unified-box
+  background-color: white
+  border-radius: 50px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.19)
+  padding: 2em 2em
+  height: 100%
+  .advantages-text
+    font-weight: 300
+    margin-top: 2.5em
+    margin-bottom: 0
+.unified-box_title
+  font-size: 1.875rem
+  font-weight: 700
+  margin-bottom: .2em
+  text-align: center
+  .red-color
+    color: #ff0713
+  .light-text
+    font-size: 80%
+    display: block
+    color: #777777
+    font-weight: 400
+.unified-box_month
+  font-size: 1.5rem
+  font-weight: 300
+  display: block
+  margin-bottom: 1.3em
+  text-align: center
+.transmit-testimony_btn
+  min-height: auto
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  justify-content: center
+  margin-bottom: .8em
+  .glipf-testimony
+    color: #fff
+    font-size: 1.8rem
+    margin-right: .5em
+.attention-text
+  font-size: 1rem
+  font-weight: 300
+  color: #FF0713
+  text-align: center
+  strong
+    font-weight: 700
+.unified-box_profitably
+  background: #fff url(/img/bg/pig-bg.jpg) no-repeat 90% bottom
+.unified-box_payment
+  background: #fff url(/img/bg/moon-bg.jpg) no-repeat center bottom
+.payment-history_btn
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  justify-content: center
+  color: #ff0713
+  font-weight: 700
+  font-size: 1.125rem
+  height: 60px
+  background-color: white
+  border: 2px solid #ff0713
+  border-radius: 10px
+  box-shadow: 0 8px 16.7px 1.3px rgba(0, 0, 0, 0.13)
+  transition: background .3s, color .3s
+  &:hover
+    background: #ff0713
+    color: #fff
+  &:active
+    background: darken(#ff0713, 10%)
+  .glipf-clock
+    margin-right: .7em
+    font-size: 1.5rem
+
+.recent-payments_table
+  margin-bottom: 1em
+  width: 100%
+  td
+    padding: .2em .4em
+    &:first-child
+      padding-left: 0
+      width: 35%
+    &:last-child
+      color: #ff0713
+      font-size: 1.375rem
+      font-weight: 700
+      padding-right: 0
+      text-align: right
+      white-space: nowrap
+  .rouble
+    color: #777777
+    margin-left: 3px
+  .paid-text
+    display: inline-block
+    font-size: 1rem
+    padding-left: .85em
+    position: relative
+    &:before
+      content: ''
+      display: block
+      height: 10px
+      width: 5px
+      border-right: 1px solid #ff0713
+      border-bottom: 1px solid #ff0713
+      position: absolute
+      left: 0
+      top: 4px
+      transform: rotate(39deg)
+.unified-box_recent-payments
+  padding-left: 1.3em
+  padding-right: 1.3em
+.unified-box_header
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  justify-content: space-between
+  align-items: center
+  margin-bottom: 1.5em
+  .h3
+    margin-bottom: 0
+  .detail-btn
+    font-weight: 700
+    color: #ff0713
+    border-bottom: 1px solid #ff0713
+    transition: border-bottom-color .3s
+    &:hover
+      border-bottom-color: transparent
+
+.events-header
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  justify-content: space-between
+  align-items: center
+  margin-top: 4.7em
+  margin-bottom: 1.3em
+  .section-title
+    margin-bottom: 0
+  .left-column
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    align-items: center
+    font-size: .875rem
+    font-weight: 700
+    color: #fff
+    flex: 172px 0 0
+.switch-btn
+  display: inline-block
+  max-width: 38px
+  flex: 38px 0 0
+  height: 21px
+  border-radius: 11px
+  margin-right: .5em
+  background: #D5D4D8
+  cursor: pointer
+  position: relative
+  width: 100%
+  transition-duration: 300ms
+  z-index: 0
+.switch-btn::after
+  content: ""
+  width: 18px
+  height: 18px
+  background: #fff
+  border-radius: 50%
+  top: 0
+  left: 2px
+  bottom: 0
+  margin: auto
+  transition-duration: 300ms
+  position: absolute
+  z-index: 1
+.switch-on
+  background: #FF0713
+  &::after
+    left: 19px
+.poll-item_title
+  display: block
+  font-size: 1.3125rem
+  font-weight: 700
+  margin-bottom: .5em
+.poll-item_date
+  display: block
+  font-weight: 300
+  font-size: 1rem
+  margin-bottom: .5em
+.poll-item_list
+  font-weight: 300
+  margin-bottom: 1.5em
+  li
+    font-size: 1rem
+    margin-bottom: .1em
+  .number
+    color: #ff0713
+    font-weight: 700
+.take-survey_btn
+  width: 100%
+  &.disabled
+    background-color: #cfcfcf
+    pointer-events: none
+.scroll-content
+  max-height: 812px
+  overflow: auto
+  .unified-box
+    padding: 1.5em
+    box-shadow: 0 8px 15.1px -3.1px rgba(0, 0, 0, 0.19)
+    margin-bottom: 1.2em
+.mCSB_scrollTools
+  left: 0 !important
+  right: auto !important
+.mCSB_inside>.mCSB_container
+  margin-left: 1.7em
+  margin-right: 0
+.mCSB_scrollTools
+  width: 10px
+.mCSB_dragger_bar
+  width: 10px!important
+  background-color: #FF0713!important
+.mCS-rounded-dark.mCSB_scrollTools .mCSB_draggerRail
+  background-color:
+#mCSB_2_dragger_vertical
+  height: 60px
+  background: #FF0713
+  border-radius: 5px
+.mCS-rounded-dark.mCSB_scrollTools .mCSB_draggerRail
+  background: #ffffff
+.mCSB_scrollTools .mCSB_draggerRail
+  background: #ffffff
+  border-radius: 5px
+  width: 10px
+.news-item
+  display: -webkit-flex !important
+  display: -moz-flex !important
+  display: -ms-flex !important
+  display: -o-flex !important
+  display: flex !important
+  flex-direction: column
+  justify-content: space-between
+  height: 100%
+  background-color: white
+  border-radius: 50px
+  padding: 1.3em 1.7em
+  font-weight: 300
+.news-item_title
+  display: block
+  font-size: 1.3125rem
+  font-weight: 700
+  margin-bottom: .5em
+  a
+    border-bottom: 1px solid transparent
+    transition: color .3
+    &:hover
+      border-bottom-color: #FF0713
+      color: #FF0713
+.news-item_date
+  display: block
+  font-size: 1rem
+  margin-bottom: .5em
+.news-item_more-details
+  color: #FF0713
+  position: relative
+  margin-top: auto
+  padding-right: 15px
+  &:hover
+    .text
+      border-bottom-color: transparent
+  &:after
+    content: ''
+    display: block
+    width: 10px
+    height: 10px
+    border-top: 1px solid #FF0713
+    border-right: 1px solid #FF0713
+    position: absolute
+    top: 5px
+    bottom: 0
+    right: 0
+    margin: auto
+    transform: rotate(45deg)
+  .text
+    border-bottom: 1px solid #FF0713
+    transition: border-bottom-color .3s
+.news-slider
+  padding: 0 2em
+  margin-bottom: 3.3em
+  .slick-track
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+  .slick-slide
+    padding: 0 7px
+    height: auto
+    >div
+      height: 100%
+.slick-arrow
+  top: 0
+  bottom: 0
+  margin: auto
+  width: 35px
+  height: 35px
+  border-color: #9D9D9D
+.notice-slider
+  .slick-arrow
+    border-color: #fff
+    &:hover
+      border-color: #4E4E4E
+.slider-title
+  margin-left: 1.5em
+.special-offers_slider
+  padding: 0 2em
+  .slick-slide
+    padding: 0 7px
+.special-offer_item
+  text-align: center
+  img
+    display: inline-block
+    max-width: 100%
+    border-radius: 40px
+.log-register_content
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  flex-wrap: wrap
+  flex: 1 0 0
+.log-register_left-column
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  flex-direction: column
+  flex: 40% 0 0
+  max-width: 40%
+  background: #DDDDDD
+  position: relative
+  z-index: 1
+  &:before
+    content: ''
+    height: 470px
+    width: 105%
+    background: url(/img/bg/head-bg.png) no-repeat center top
+    background-size: cover
+    position: absolute
+    top: 0
+    left: 0
+    z-index: -1
+.log-register_left-column_body
+  flex: 1 0 0
+.head-logo_mod
+  color: #fff
+  margin-bottom: 3em
+.log-register_header
+  padding-top: 3em
+  padding-left: 12%
+  .main-title
+    margin-bottom: 1em
+.log-register_box
+  background-color: white
+  border-radius: 0px 50px 50px 0px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.19)
+  padding: 3em 12%
+  overflow: hidden
+  width: 95%
+  .top-text
+    font-weight: 300
+    margin-bottom: 1.3em
+    color: #777777
+.password-recovery_panel
+  font-size: 1.5rem
+  font-weight: 600
+  margin-bottom: 1em
+  .back-step_btn
+    position: relative
+    transition: color .3s
+    &:hover
+      color: #FF0713
+    &:before
+      content: ''
+      display: block
+      width: 15px
+      height: 15px
+      border-top: 2px solid #FF0713
+      border-left: 2px solid #FF0713
+      position: absolute
+      top: 9px
+      left: -20px
+      transform: rotate(-45deg)
+  .step
+    font-weight: 300
+    font-size: 1.25rem
+    margin-left: 5px
+.password-recovery_line
+  height: 6px
+  background-color: #c8c8c8
+  position: relative
+  margin: 0 -17% 1.5em
+.password-recovery_progress-bar
+  position: absolute
+  bottom: 0
+  left: 0
+  height: 100%
+  background-color: #424242
+  border-radius: 0px 4px 0px 0px
+.switch-panel
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  font-size: 1.5rem
+  font-weight: 600
+  margin-bottom: 2em
+.switch-btn_mod
+  // width: 66px
+  height: 33px
+  max-width: 66px
+  border-radius: 18px
+  flex: 66px 0 0
+  &:after
+    width: 30px
+    height: 30px
+  &.switch-on::after
+    left: 33px
+.form-group
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  position: relative
+  margin-bottom: 1.8em
+
+.form-label
+  flex: 155px 0 0
+  max-width: 155px
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  // justify-content: center
+  padding-left: .6em
+  align-items: center
+  font-weight: 300
+  [class^="glipf-"]
+  margin-right: 4px
+  font-size: 1.5rem
+  &:before
+    color: #FF0713
+    span
+      &:before
+        color: #FF0713
+.form-label_mod
+  flex: 240px 0 0
+  max-width: 240px
+.form-label_date
+  flex: 190px 0 0
+  max-width: 190px
+.form-control
+  flex: 1 0 0
+  width: 100%
+  height: 40px
+  font-weight: 300
+  padding: 0 1em
+  border-bottom: 4px solid #FF0713
+  border-radius: 3px
+  position: relative
+  text-align: center
+  z-index: 1
+  transition: border-color .3s
+  &:focus
+    border-bottom: 4px solid darken(#FF0713, 20%)
+.wrapper_input-password
+  position: relative
+  flex: 1 0 0
+  .glipf-view
+    width: 25px
+    position: absolute
+    top: 0
+    right: 0
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    align-items: center
+    justify-content: center
+    cursor: pointer
+    padding-top: 10px
+    color: #DEDEDE
+    z-index: 1
+    &.is-active
+      color: #FF0713
+  .form-control
+    padding-right: 30px
+.wrapper_unified-form_submit
+  position: relative
+  width: 100%
+  &.disabled
+    background: #CFCFCF
+    pointer-events: none
+  .glipf-check
+    margin-right: 5px
+  .text
+    position: relative
+    padding-right: 20px
+    &:after
+      content: ''
+      display: block
+      width: 12px
+      height: 12px
+      border-top: 2px solid #fff
+      border-right: 2px solid #fff
+      position: absolute
+      top: 7px
+      right: 0
+      transform: rotate(45deg)
+.further-btn
+  min-width: auto
+  width: 100%
+  &.disabled
+    background: #CFCFCF
+    pointer-events: none
+  .text
+    position: relative
+    padding-right: 20px
+    &:after
+      content: ''
+      display: block
+      width: 12px
+      height: 12px
+      border-top: 2px solid #fff
+      border-right: 2px solid #fff
+      position: absolute
+      top: 7px
+      right: 0
+      transform: rotate(45deg)
+.write-support_btn
+  display: inline-block
+  color: #ff0713
+  font-size: .875rem
+  font-weight: 600
+  position: relative
+  top: -7px
+  padding-left: 18px
+  &:hover
+    .text
+      border-bottom-color: transparent
+  .text
+    border-bottom: 1px solid #ff0713
+    transition: border-bottom-color .3s
+  .glipf-user-2
+    position: absolute
+    top: 5px
+    left: 0
+.unified-form_submit-btn
+  position: absolute
+  top: 0
+  left: 0
+  width: 100%
+  height: 100%
+  background-color: transparent
+  z-index: 1
+.unified-form
+  p
+    font-weight: 300
+    color: #777777
+  .small-text
+    font-size: .75rem
+  .medium-text
+    font-weight: 700
+  .text-normal
+    font-size: 1rem
+  .text-arrow
+    position: relative
+    &:after
+      content: ''
+      display: block
+      width: 21px
+      height: 21px
+      background: url(/img/icons/arrow-icon.png) no-repeat center top
+      background-size: contain
+      position: absolute
+      top: 100%
+      right: 2em
+.request_access-code_btn
+  margin-bottom: 1em
+  min-width: auto
+  width: 100%
+.unified-form_btn-list
+  li
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    justify-content: flex-end
+    margin-bottom: .4em
+    font-size: .875rem
+    &:last-child
+      margin-bottom: 0
+  a
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    align-items: center
+    font-weight: 600
+    color: #ff0713
+    &:hover
+      .text
+        text-decoration: none
+  .text
+    text-decoration: underline
+    transition: border-bottom-color .3s
+  [class^="glipf-"]
+    font-size: 1rem
+    position: relative
+    top: 2px
+    margin-right: 5px
+
+.log-register_footer
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  justify-content: space-between
+  padding-top: 1.1em
+.forgot-password_btn
+  font-size: 1rem
+  font-weight: 300
+  border-bottom: 1px solid #000
+  transition: border-bottom-color .3s, color .3s
+  &:hover
+    border-bottom-color: transparent
+    color: #FF0713
+.register-btn
+  color: #ff0713
+  font-size: 1rem
+  font-weight: 600
+  border-bottom: 1px solid #ff0713
+  transition: border-bottom-color .3s
+  &:hover
+    border-bottom-color: transparent
+.bottom-help_text
+  padding-top: 1em
+  padding-right: 12%
+  line-height: 2
+  text-align: center
+  a
+    color: #ff0713
+    font-weight: 600
+    border-bottom: 1px solid #ff0713
+    transition: border-bottom-color .3s
+    &:hover
+      border-bottom-color: transparent
+  .login-employee_btn
+    font-size: 1rem
+  .glipf-qustion
+    color: #FF0713
+    margin-right: .4em
+.main-footer_mod
+  flex: auto 0 0
+  width: 95%
+  background-color: #a0a0a0
+  border-radius: 0px 50px 0px 0px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.19)
+  padding: 3em 12%
+  font-weight: 300
+.footer_name-company
+  margin-bottom: .4em
+.footer_phone-number
+  font-size: 1.875rem
+  float: right
+  transition: color .3s
+  &:hover
+    color: #FF0713
+  .glipf-phone
+    color: #FF0713
+    font-size: 1.5rem
+    margin-right: 5px
+.log-reister_right-column
+  flex: 1 0 0
+  position: relative
+  max-width: calc(100% - 30%)
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  flex-direction: column
+  justify-content: center
+  align-items: center
+  padding: 2em
+  background-color: #3b3b3b
+  border-radius: 50px 0px 0px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.19)
+  z-index: 1
+.preview-item
+  color: #fff
+  text-align: center
+.preview-item_img
+  display: block
+  padding: 0 2.7em
+  margin-bottom: 1.3em
+  img
+    display: inline-block
+    max-width: 100%
+.preview-item_title
+  display: block
+  font-size: 1.875rem
+  font-weight: 600
+.preview-slider
+  margin-bottom: 2.5em
+  max-width: 400px
+.slick-dots
+  position: static
+  li
+    width: 9px
+    height: 9px
+    margin: 0 5px
+    background-color: transparent
+    border: 1px solid #fff
+    transition: background .3s
+    &.slick-active
+      background: #fff
+.consent-data_processing
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  font-weight: 300
+.xdsoft_datetimepicker
+  // display: block !important
+  border: 1px solid #CDDCEB
+  border-radius: 20px
+  box-shadow: none
+  padding: .5em
+.xdsoft_datetimepicker .xdsoft_datepicker
+  margin-left: 0
+.xdsoft_calendar
+  thead
+    border-top: 1px solid #CDDCEB
+    border-bottom: 1px solid #CDDCEB
+.xdsoft_datetimepicker .xdsoft_month
+  border: 1px solid #CDDCEB
+  border-radius: 5px
+  color: #6E7A87
+  font-size: .875rem
+  height: 22px
+  // font-size: .75rem
+  font-weight: 400
+  line-height: 22px
+  padding: 0 .5em
+  text-align: left
+.xdsoft_label.xdsoft_year
+  border: 1px solid #CDDCEB
+  border-radius: 5px
+  color: #6E7A87
+  font-size: .875rem
+  font-weight: 400
+  height: 22px
+  // font-size: .75rem
+  line-height: 22px
+  padding: 0 .5em
+  width: 76px
+  text-align: left
+.xdsoft_today_button
+  display: none!important
+.xdsoft_datetimepicker .xdsoft_label i
+  background-image: none
+  float: right
+  margin-top: 5px
+  width: 8px
+  height: 8px
+  border: none
+  border-right: 1px solid #6E7A87
+  border-bottom: 1px solid #6E7A87
+  transform: rotate(45deg)
+.xdsoft_datetimepicker .xdsoft_label>.xdsoft_select
+  width: 100%
+  left: 0
+.xdsoft_option
+  font-size: .875rem
+  font-weight: 400
+  color: #6E7A87
+.xdsoft_datetimepicker .xdsoft_label>.xdsoft_select>div>.xdsoft_option:hover
+  font-weight: 600
+  color: #6E7A87
+  background-color: transparent
+.xdsoft_datetimepicker .xdsoft_label:hover>span
+  text-decoration: none
+.xdsoft_datetimepicker .xdsoft_label>.xdsoft_select>div>.xdsoft_option.xdsoft_current
+  background-color: #FF0713
+  box-shadow: none
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_current, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_default, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box>div>div.xdsoft_current
+  background: #FF0713
+  border-radius: 10px
+  box-shadow: none
+.xdsoft_datetimepicker .xdsoft_calendar td, .xdsoft_datetimepicker .xdsoft_calendar th
+  border: none
+  background: #fff
+.xdsoft_datetimepicker .xdsoft_monthpicker
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  justify-content: space-between
+.xdsoft_datetimepicker .xdsoft_calendar td, .xdsoft_datetimepicker .xdsoft_calendar th
+  height: 30px
+  font-size: 1rem
+  color: inherit
+.xdsoft_datetimepicker .xdsoft_calendar td>div
+  padding-right: 0
+  width: 30px
+  height: 30px
+  line-height: 30px
+  text-align: center
+.xdsoft_datetimepicker .xdsoft_calendar td:hover, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box>div>div:hover
+  background: #FF0713!important
+.xdsoft_datetimepicker .xdsoft_calendar th
+  color: #FF0713
+  font-weight: 600
+/***news-detailed***/
+.news-detailed_img
+  float: right
+  max-width: 50%
+  margin: 0 0 .5em 1em
+  img
+    width: 100%
+.news-detailed_date
+  display: block
+  font-size: 1rem
+  font-weight: 300
+  margin-bottom: 1.5em
+.news-detailed_files-list
+  list-style: none
+  margin: 0
+  padding: 0
+.news-detailed_file
+  margin-bottom: 20px
+.news-detailed_download-link
+  display: flex
+.news-detailed_download-img::before
+  margin-right: 20px
+  width: 20px
+  height: 20px
+.news-detailed_download-link-text
+  text-decoration: underline
+.news-detailed
+  padding: 2em 1.7em 0
+  p
+    font-weight: 300
+    margin-bottom: 1.8em
+.back-page_btn
+  display: inline-block
+  color: #fff
+  font-size: 1rem
+  font-weight: 300
+  padding-left: 13px
+  margin-bottom: 2.2em
+  position: relative
+  transition: color .3s
+  &:hover
+    color: #FF0713
+    &:before
+      border-color: #FF0713
+  &:before
+    content: ''
+    display: block
+    width: 8px
+    height: 8px
+    border-top: 1px solid #fff
+    border-left: 1px solid #fff
+    position: absolute
+    top: 6px
+    left: 0
+    transform: rotate(-45deg)
+    transition: border-color .3s
+/**poll-section**/
+.pool_section-header
+  padding-top: 2em
+  padding-left: 1.7em
+.poll-date
+  display: block
+  font-size: 1rem
+  font-weight: 300
+  margin-bottom: 2em
+.poll-line
+  height: 7px
+  background: #fff
+  position: relative
+.poll_progress-bar
+  display: block
+  position: absolute
+  top: 0
+  left: 0
+  height: 100%
+  background-color: #ff0713
+  border-radius: 0px 7px 0px 0px
+.pool_section-body
+  padding-top: 2em
+  padding-left: 1.7em
+  .column
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+  .main-btn,.dark-btn
+    max-width: 325px
+    min-width: auto
+    width: 100%
+.poll-qustion
+  font-size: 1.5rem
+  margin-bottom: 2em
+  padding-right: 8%
+.answer-options_list
+  margin-bottom: 2em
+  margin-top: .5em
+  li
+    margin-bottom: 1.4em
+
+.modal-backdrop.show
+  opacity: .8
+.modal-backdrop
+  z-index: 120
+.modal
+  z-index: 130
+.modal-dialog
+  max-width: 717px
+.modal-content
+  background-color: white
+  border-radius: 50px
+  box-shadow: 0 8px 92.1px 6.9px rgba(0, 0, 0, 0.19)
+  padding: 2em 4em
+.tablet_small-visible
+  display: none
+.mobile-visible
+  display: none
+.popup-title
+  font-size: 2.25rem
+  font-weight: 600
+  margin-bottom: .7em
+  text-align: center
+  small
+    display: block
+    font-size: 50%
+    font-weight: 300
+.support-form
+  p
+    font-size: 1rem
+    font-weight: 300
+    color: #777777
+  .medium-text
+    font-weight: 600
+    display: inline-block
+    margin-bottom: .2em
+  .form-label_mod
+    flex: 187px 0 0
+    max-resolution: 187px
+.input-file
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  height: 30px
+  max-width: 172px
+  margin-top: 6px
+  position: relative
+  color: #ff0713
+  font-weight: 700
+  transition: background .3s
+  width: 100%
+  transition: border .3s
+  &:hover
+    .text
+      border-bottom-color: transparent
+  .text
+    border-bottom: 1px solid #ff0713
+    transition: border-bottom-color .3s
+  .button
+    display: block
+    position: absolute
+    top: 0
+    left: 0
+    padding-left: 10px
+    width: 100%
+    height: 100%
+    float: none
+    margin: 0
+    background-color: transparent
+    text-align: center
+    cursor: pointer!important
+    overflow: hidden
+    &:after
+      content: ''
+      display: block
+      width: 100%
+      height: 100%
+      position: absolute
+      top: 0
+      left: 0
+      z-index: 10
+    input
+      position: absolute
+      top: 0
+      right: 0
+      padding: 0
+      color: #808080
+      font-size: 30px
+      width: 100%
+      height: 100%
+      opacity: 0
+.input-file_icon
+  font-size: 1.5rem
+  position: relative
+  top: -3px
+.input_file-field
+  display: none
+  justify-content: space-between
+  align-items: center
+  height: 40px
+  border: 1px solid #ff0713
+  border-radius: 10px
+  font-weight: 300
+  padding: 0 .7em
+  margin-bottom: 1.2em
+  &.is-active
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+  .file-weight
+    margin-left: auto
+  .file-remove
+    color: #FF0713
+    margin-left: .6em
+    cursor: pointer
+    &:before
+      transition: color .3s
+    &:hover
+      &:before
+        color: darken(#FF0713, 20%)
+.wrapper_popup-form_submit
+  margin-top: 1em
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  justify-content: center
+  position: relative
+  color: #fff
+  min-width: auto
+  width: 100%
+  .glipf-mail
+    margin-right: .5em
+.popup-form_submit
+  position: absolute
+  width: 100%
+  height: 100%
+  top: 0
+  left: 0
+  background-color: transparent
+  z-index: 1
+button.close
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  align-items: center
+  justify-content: center
+  opacity: 1 !important
+  position: absolute
+  top: 17px
+  right: 17px
+  width: 33px
+  height: 33px
+  border-radius: 50%
+  background: #fff
+  padding-top: 2px
+  border: 2px solid #FF0713
+  text-shadow: none
+  transition: background .3s
+  &:hover
+    background: #FF0713
+    .glipf-remove
+      &:before
+        color: #fff
+  .glipf-remove
+    font-size: .9rem
+    &:before
+      font-weight: 800
+      color: #FF0713
+      transition: color .3s
+.site-map_list
+  li
+    margin-bottom: .7em
+  a
+    color: #FF0713
+    border-bottom: 1px solid #FF0713
+    transition: border-bottom-color .3s
+    &:hover
+      border-bottom-color: transparent
+#paymentsChart
+  width: 100%
+  height: 200px
+
+/***main-footer***/
+.main-footer
+  flex: 0 0 auto
+  background-color: #363636
+  border-radius: 120px 120px 0px 0px
+  padding: 3em 0
+  color: #fff
+.footer-title
+  font-size: 1.5rem
+  font-weight: 600
+  margin-bottom: .5em
+.footer-requisites
+  font-weight: 300
+.footer_applications
+  display: -webkit-flex
+  display: -moz-flex
+  display: -ms-flex
+  display: -o-flex
+  display: flex
+  justify-content: flex-end
+  li
+    flex: 172px 0 0
+    max-width: 172px
+    margin-left: .7em
+    &:first-child
+      margin-left: 0
+  a
+    transition: opacity .3s
+    &:hover
+      opacity: .7
+  img
+    max-width: 100%
+.scroll-to-top
+  display: block
+  width: 50px
+  height: 50px
+  border-radius: 50%
+  background: #FF0713
+  cursor: pointer
+  position: fixed
+  right: 20px
+  bottom: 2em
+  opacity: 0
+  transform: scale(0)
+  transition: transform 0.4s, opacity 0.6s
+  z-index: 100
+  &:after
+    content: ""
+    display: block
+    height: 30%
+    width: 30%
+    border-top: 3px solid #fff
+    border-right: 3px solid #fff
+    position: absolute
+    top: 4px
+    bottom: 0
+    left: -1px
+    right: 0
+    margin: auto
+    -webkit-transform: rotate(-45deg)
+    -ms-transform: rotate(-45deg)
+    transform: rotate(-45deg)
+  &:hover
+    opacity: 0.7
+.scroll-to-top-visible
+  transform: scale(1)
+  opacity: 1
+  &.is-hidden
+    display: none
+
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none)
+  .marking-letter_item
+    height: 100px
+@media only screen and (max-width: 1900px)
+  .log-register_header
+    padding-left: 7%
+  .log-register_box
+    padding-left: 7%
+    padding-right: 7%
+  .main-footer_mod
+    padding-left: 7%
+    padding-right: 7%
+  .footer_phone-number
+    font-size: 1.45rem
+  .password-recovery_line
+    margin-left: -9%
+    margin-right: -9%
+  .unified-form .text-arrow:after
+    top: 80%
+@media only screen and (max-width: 1449px)
+  .head-adress_dropdown
+    width: 832px
+  .unified-box_title
+    font-size: 1.5rem
+  .h3
+    font-size: 1.25rem
+  .unified-box_month
+    font-size: 1.25rem
+  .main_left-column
+    flex: 370px 0 0
+    max-width: 370px
+  .main_right-column
+    max-width: calc(100% - 370px)
+  body
+    font-size: 1rem
+  .recent-payments_table td:last-child
+    font-size: 1.125rem
+  .recent-payments_table .paid-text
+    font-size: .875rem
+  h1, .main-title
+    font-size: 2.5rem
+  .adress-box_text
+    font-size: 1.5rem
+  .adress-box_personal-account
+    font-size: 1.35rem
+  .head-logo
+    flex: 27% 0 0
+    max-width: 27%
+  .head-adress_item .adress-title
+    font-size: 1.35rem
+  .head-adress_item .personal-account
+    font-size: 1rem
+  .form-label_mod
+    flex: 205px 0 0
+    max-width: 205px
+  .consent-data_processing
+    font-size: .8125rem
+  .unified-form .text-arrow:after
+    top: 75%
+  .news-item p
+    font-size: .935rem
+@media only screen and (max-width: 1200px)
+  .hamburger
+    display: block
+  .head-nav
+    display: none
+    position: fixed
+    top: 0
+    right: 0
+    background: #fff
+    width: 350px
+    height: 100vh
+    overflow: auto
+    padding-top: 3em
+    box-shadow: -2px 0 10px -2px rgba(0,0,0,.3)
+    text-align: right
+    z-index: 100
+  .close-menu_btn
+    display: block
+    position: absolute
+    top: .7em
+    font-size: 1.3rem
+    right: 1.3em
+    cursor: pointer
+  .head-menu
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    align-items: flex-end
+    flex-direction: column
+  .head-menu_item
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    flex-wrap: wrap
+    justify-content: flex-end
+    align-items: center
+    margin-bottom: .5em
+    >a
+      display: -webkit-flex
+      display: -moz-flex
+      display: -ms-flex
+      display: -o-flex
+      display: flex
+      justify-content: flex-end
+      align-items: center
+  .head-menu_icon
+    order: 2
+    font-size: 2rem
+    margin-left: 1em
+  .ui-header
+    .container
+      max-width: 100%
+  .head-contact
+    flex: 40% 0 0
+    max-width: 40%
+  .head-adress_dropdown
+    position: static
+    display: none
+    padding: .7em
+    visibility: visible
+    width: 100%
+    flex: 100% 0 0
+    order: 3
+  .head-logo img
+    height: 70px
+  .head-adress_list
+    margin-bottom: 1em
+  .head-adress_item-remove
+    .text
+      display: none
+    .glipf-remove
+      font-weight: 700
+  .head-adress_item
+    margin-bottom: .7em
+    text-align: left
+    .adress-title
+      font-size: 1rem
+  .head-adress_item .personal-account
+    font-size: .935rem
+  .main-content .left-column
+    flex: 50% 0 0
+    max-width: 50%
+  // .global-wrapper
+  // 	background-size: auto
+  .main-footer
+    border-radius: 60px 60px 0 0
+  .global-wrapper:before
+    background-size: auto
+  .main-footer_mod
+    padding: 2em 5%
+  .log-register_box
+    padding: 2em 5%
+  .log-register_header
+    padding-left: 5%
+  .log-register_left-column
+    flex: 380px 0 0
+    max-width: 380px
+  .log-reister_right-column
+    max-width: calc(100% - 380px)
+  .preview-item_title
+    font-size: 1.35rem
+  .footer_applications_mod
+    justify-content: center
+    li
+      max-width: 40%
+  .footer_phone-number
+    float: none
+  .copyright
+    margin-bottom: .5em
+  .form-label
+    flex: 120px 0 0
+    max-width: 120px
+    font-size: .875rem
+    padding-left: 2px
+  .password-recovery_line
+    margin-left: -6%
+    margin-right: -6%
+  .form-label_mod
+    flex: 170px 0 0
+    max-width: 170px
+  .consent-data_processing
+    margin-bottom: .8em
+  .form-label_date
+    flex: 150px 0 0
+    max-width: 150px
+  .form-label [class^="glipf-"]
+    font-size: 1.1rem
+  .write-support_btn
+    margin-bottom: 1em
+    .glipf-user-2
+      top: 3px
+  .global-wrapper_inner:before
+    height: 270px
+  .main-content
+    padding-bottom: 3em
+  .news-detailed p
+    font-size: 1rem
+    margin-bottom: 1.2em
+    white-space: pre-line
+  .poll-qustion
+    font-size: 1.25rem
+@media only screen and (max-width: 991px)
+  .main_left-column,.main_right-column
+    flex: 100% 0 0
+    max-width: 100%
+  .main_left-column
+    margin-bottom: 2.1em
+  .notice-slider .slick-arrow
+    border-color: #4E4E4E
+    &:hover
+      border-color: #000
+@media only screen and (max-width: 767px)
+  .head-contact
+    flex: 45% 0 0
+    max-width: 45%
+  .head-logo
+    flex: 45% 0 0
+    max-width: 45%
+  .main-btn
+    height: 45px
+    line-height: 45px
+  .adress-box
+    min-height: 100px
+  .adress-box_text
+    font-size: 1.25rem
+  .adress-box_personal-account
+    font-size: 1rem
+  .unified-box_title
+    font-size: 1.35rem
+  .unified-box_month
+    font-size: 1.125rem
+  .attention-text
+    font-size: .935rem
+  .main-content
+    padding-bottom: 3em
+  .scroll-content
+    max-height: 400px
+  .main-title_mod
+    margin: 0 0 .7em
+  .events-header
+    margin-top: 0
+  .slider-title
+    color: #000
+  .section-title [class^="glipf-"]
+    margin-right: .4em
+  .log-register_left-column
+    flex: 100% 0 0
+    max-width: 100%
+    &:before
+      width: 100%
+  .log-reister_right-column
+    flex: 100% 0 0
+    max-width: 100%
+
+  .main-footer_mod
+    border-radius: 0
+    width: 100%
+  .log-reister_right-column
+    border-radius: 0
+  .log-reister_right-column
+    display: block
+    padding-left: 0
+    padding-right: 0
+    padding-bottom: 0
+  .tablet_small-visible
+    display: block
+  .tablet_small-hidden
+    display: none
+  .preview-slider
+    margin-left: auto
+    margin-right: auto
+  .footer_applications_mod
+    margin-bottom: 1.2em
+  .consent-data_processing
+    margin-bottom: 0
+  .news-detailed_img
+    float: none
+    margin-left: 0
+    max-width: 100%
+  .main-inner_title
+    margin-left: 0
+  .pool_section-header
+    padding-left: 0
+  .pool_section-body
+    padding-left: 0
+  .dark-btn
+    height: 45px
+    line-height: 45px
+  .news-detailed
+    padding-left: 0
+    padding-right: 0
+@media only screen and (max-width: 575px)
+  .scroll-to-top
+    opacity: .7
+    border-radius: 100%
+    width: 25px
+    height: 25px
+    right: 18px
+    left: auto
+    &:before
+      content: ''
+      display: block
+      width: 140%
+      height: 140%
+      border-radius: 50%
+      border: 2px solid #FF0713
+      position: absolute
+      top: -5px
+      left: -5px
+      z-index: -1
+    &:after
+      left: 0
+      top: 2px
+  .hamburger
+    order: 2
+  .head-contact
+    order: 3
+    display: -webkit-flex
+    display: -moz-flex
+    display: -ms-flex
+    display: -o-flex
+    display: flex
+    justify-content: space-between
+    align-items: center
+    flex-wrap: wrap
+    padding: .5em 0 .5em 1em
+    flex: 100% 0 0
+    max-width: 100%
+    li
+      margin-bottom: 0
+      &:first-child
+        padding-right: 10px
+  .head-logo
+    order: 1
+  .head_phone-number
+    font-size: 1rem
+  .ui-header_content
+    border-radius: 0 0 15px 15px
+  .head-contact [class^="glipf-"]
+    font-size: 1rem
+  h1, .main-title
+    font-size: 2.25rem
+  .main-content .left-column
+    flex: 100% 0 0
+    max-width: 100%
+  .unified-box
+    height: auto
+    min-height: 150px
+    border-radius: 20px
+    margin-bottom: 1.25em
+    padding: 1em
+  .unified-box_header .detail-btn
+    flex: 90px 0 0
+  .main-content .row-mod
+    height: auto
+  .main-content .left-column
+    height: auto
+  .main_left-column
+    margin-bottom: 0
+  h1, .main-title
+    margin-bottom: .8em
+  .main-content_panel
+    margin-bottom: 0
+  .adress-box
+    margin-bottom: 1.25em
+    border-radius: 25px
+  .main-footer
+    border-radius: 25px 25px 0 0
+    padding: 1.5em 0
+  .footer_applications
+    justify-content: center
+    li
+      flex: 140px 0 0
+      max-width: 140px
+  .footer-requisites
+    margin-bottom: 1em
+  .main-content
+    padding: 1.7em 0
+  .head-adress_dropdown
+    border-radius: 0 0 15px 15px
+  .events-header .left-column
+    flex: 172px 0 0
+    max-width: 172px
+  .slick-arrow
+    width: 25px
+    height: 25px
+  .news-slider
+    padding: 0 1.1em
+    .slick-slide
+      padding: 0
+  .special-offers_slider
+    padding: 0 1.1em
+    margin-bottom: 1em
+  .slider-title
+    margin-left: .7em
+  .scroll-content
+    max-height: 300px
+    margin-bottom: 1.5em
+  .news-slider
+    margin-bottom: 1.7em
+  .news-item_date
+    font-size: .875rem
+  .events-header
+    flex-wrap: wrap
+  .section-title
+    font-size: 1.5rem
+  .news-item_title
+    font-size: 1.25rem
+  .preview-slider
+    max-width: 300px
+  .bottom-help_text
+    line-height: 1.3
+  .mobile-hidden
+    display: none
+  .mobile-visible
+    display: block
+  .unified-form_btn-list
+    margin-bottom: 1em
+    li
+      justify-content: flex-start
+
+  .password-recovery_panel .back-step_btn
+    padding-left: 13px
+    font-size: 1rem
+    &:before
+      left: 0
+      width: 10px
+      height: 10px
+      top: 7px
+  .password-recovery_panel .step
+    font-size: .875rem
+  .form-control
+    font-size: .935rem
+  .consent-data_processing
+    margin-bottom: .7em
+  .bottom-help_text
+    padding-right: 0
+  .unified-form .text-arrow:after
+    display: none
+  .modal-content
+    padding-left: 1.5em
+    padding-right: 1.5em
+  .news-detailed
+    padding-top: 1em
+  .news-detailed_date
+    margin-bottom: 1em
+  .news-detailed p
+    font-size: .935rem
+  .poll-date
+    margin-bottom: 1em
+  .pool_section-body
+    padding-top: 1em
+  .poll-qustion
+    font-size: .935rem
+  .answer-options_list li
+    margin-bottom: .8em
+  .unified-radio
+    font-size: .935rem
+    padding-left: 28px
+  .pool_section-header
+    padding-top: 1em
+
+@media only screen and (max-width: 359px)
+  .head-nav
+    width: 100%
+  .forgot-password_btn
+    font-size: .935rem
+  .register-btn
+    font-size: .935rem
+  .wrapper_unified-form_submit
+    font-size: .875rem
+
+/******************************************************************************/
+/* APP PRELOADER                                                              */
+/******************************************************************************/
+
+.app-preloader
+  display: flex
+  justify-content: center
+  align-items: center
+  width: 100%
+  height: 100vh
+  position: fixed
+  top: 0
+  left: 0
+  z-index: 2001
+  background: $cBgMain
+  opacity: 1
+  transition: opacity .3s
+  pointer-event: none
+
+  svg
+    width: 100px
+    height: 100px

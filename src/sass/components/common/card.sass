@@ -1,0 +1,27 @@
+.card
+  display: flex
+  flex:
+    direction: column
+    wrap: nowrap
+  background: $cBgMain
+  border: 1px solid $cBase11
+  border-radius: 12px
+
+.card__header
+  flex: 1 0 auto
+  display: flex
+  flex-wrap: nowrap
+
+.card__title
+  flex: 1 1 100%
+
+.card__delete-icon
+  flex: 1 0 auto
+  +Size(24px)
+  color: $cAccent
+
+.card__body
+  flex: 1 0 100%
+
+.card__footer
+  flex: 1 0 auto

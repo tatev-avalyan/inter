@@ -1,0 +1,392 @@
+=Typography ($size: 15px, $weight: 400, $height: 20px, $color: $cStyle)
+  font-family: 'Inter', sans-serif
+  font-style: normal
+  font-weight: $weight
+  font-size: $size
+  line-height: $height
+  color: $color
+
+=TextMain ($color: $cStyle)
+  +Typography ($size: 12px, $weight: 400, $height: 18px, $color: $color)
+
+  @media screen and (min-width: map-get($bp, 'desktop-small'))
+    font-size: 15px
+    line-height: 20px
+  
+=TextMini ($color: $cStyle)
+  +Typography ($size: 10px, $height: 12px, $color: $color)
+
+  @media screen and (min-width: 992px)
+    font-size: 13px
+    line-height: 16px
+
+=TextName ($color: $cGray33)
+  +Typography ($size: 24px, $weight: 500, $height: 32px, $color: $color)
+
+=TextHeader ($level: 0, $color: $cTextMain)
+  @if ($level == 0)
+    +Typography ($size: 24px, $weight: 700, $height: 28px, $color: $color)
+
+    @media screen and (min-width: map-get($bp, 'desktop-small'))
+      font-size: 28px
+      line-heigth: 32px
+
+  @if ($level == 1)
+    +Typography ($size: 18px, $weight: 700, $height: 20px, $color: $color)
+
+    @media screen and (min-width: map-get($bp, 'desktop-small'))
+      font-size: 22px
+      line-height: 24px
+
+  @if ($level == 2)
+    +Typography ($size: 14px, $weight: 700, $height: 20px, $color: $color)
+
+    @media screen and (min-width: map-get($bp, 'desktop-small'))
+      font-size: 17px
+      line-height: 24px
+
+=TextButton ($weight: 600, $color: $cBase)
+  +Typography ($size: 12px, $weight: $weight, $height: 21px, $color: $color)
+
+  @media screen and (min-width: map-get($bp, 'tablet'))
+    font-size: 15px
+    line-height: 24px
+
+=TextButtonMini ($color: $cAccentBlue)
+  +Typography($size: 13px, $weight: 600, $height: 16px, $color: $color)
+
+=TextSub ($color: $cText2)
+  +Typography ($size: 12px, $weight: 700, $height: 21px, $color: $color)
+
+  @media screen and (min-width: map-get($bp, 'desktop-small'))
+    font-size: 15px
+    line-height: 24px
+
+=TextSubMain ($color: $cLabel)
+  +Typography ($size: 13px, $weight: 700, $height: 15px, $color: $color)
+
+  @media screen and (min-width: 992px)
+    font-size: 15px
+    line-height: 20px
+
+=TextSubMini ($color: $cAccentBlue)
+  +Typography ($size: 12px, $weight: 700, $height: 16px, $color: $color)
+
+=TextParagraph ($level: 1, $color: $cText1)
+  +Typography ($size: 15px, $weight: 500, $height: 24px, $color: $color)
+
+=TextHug ()
+  +Typography ($size: 10px, $weight: 600, $height: 10px, $color: $cBase)
+
+=TextMicro ()
+  +Typography (11px, 400, 12px)
+  
+
+=Size ($width, $height: false)
+  @if (not $height)
+    width: $width
+    height: $width
+  @else
+    width: $width
+    height: $height
+  
+=ResponsiveImg ($width, $height: false, $objectFit: contain)
+  +Size($width, $height)
+
+  img
+    +Size(100%, 100%)
+    object-fit: $objectFit
+
+=ButtonBase ()
+  +TextButton($color: $cText3)
+  +Transition((background-color, color, border-color))
+
+  display: flex
+  justify-content: center
+  align-items: center
+  position: relative
+  z-index: 1
+
+  white-space: pre-wrap
+
+  &::before, &::after
+    border-radius: 16px
+
+  &:hover:not(:disabled)
+    cursor: pointer
+
+=Button ($type: 'base')
+  +ButtonBase()
+  border: none
+  width: auto
+  border-radius: 16px
+
+  &:disabled
+    cursor: default
+
+  @if ($type == 'base')
+    height: 48px
+    padding: 0 24px
+    background-color: $cAccent
+    color: $cBase
+
+    &::before, &::after
+      +Size(100%)
+      +Transition((opacity))
+
+      content: ''
+      display: block
+
+      position: absolute
+      top: 0
+      left: 0
+      opacity: 0
+      z-index: 2
+
+      background: none
+
+    &::before
+      background-color: rgba(#FFFFFF, .2)
+
+    &::after
+      background-color: rgba(#000000, .2)
+
+    &:disabled
+      background-color: $cTextDisabled
+
+    &:hover
+      &:not(:disabled)
+        background-color: $cAccent
+
+    &:hover
+      &:not(:disabled)
+        &::before
+          opacity: 1
+
+    &:active
+      &:not(:disabled)
+        &::after
+          opacity: 1
+
+    @media screen and (min-width: 768px)
+      height: 56px
+
+  @if ($type == 'additional')
+    height: 48px
+    padding: 0 16px
+    background-color: $cBase
+    color: $cAccent
+    border:
+      width: 2px
+      style: solid
+      radius: 16px
+      color: $cAccent
+
+    &::before
+      +Size(calc(100% + 4px))
+      +Transition((opacity))
+
+      content: ''
+      display: block
+
+      position: absolute
+      top: -2px
+      left: -2px
+      opacity: 0
+      z-index: 2
+
+      background: none
+
+    &::before
+      background-color: rgba(#FFFFFF, .2)
+
+    &:disabled
+      border-color: $cTextDisabled
+      color: $cTextDisabled
+
+    &:hover
+      &:not(:disabled)
+        &::before
+          opacity: 1
+
+    @media screen and (min-width: 768px)
+      height: 56px
+      padding: 0 24px
+
+  @if ($type == 'secondary')
+    height: 40px
+    padding: 0 20px
+    background-color: $cAccentBlue
+    border-color: $cAccentBlue
+    border-radius: 12px
+    color: $cBase
+
+    &:disabled
+      background-color: $cTextDisabled
+
+    &:hover:not(:disabled)
+      background-color: $cAccentBlueHover
+
+    &:active:not(:disabled)
+      background-color: $cAccentBlueActive
+
+  @if ($type == 'text')
+    height: 48px
+    padding: 0 24px
+
+    color: $cAccent
+    background-color: transparent
+
+    &::before
+      +Size(100%)
+      +Transition((opacity))
+
+      content: ''
+      display: block
+
+      position: absolute
+      top: 0
+      left: 0
+      opacity: 0
+      z-index: 2
+
+      background-color: rgba(#FFFFFF, .2)
+
+    &:disabled
+      color: $cTextDisabled
+
+    &:hover:not(:disabled)
+      &::before
+        opacity: 1
+
+    @media screen and (min-width: 768px)
+      height: 56px
+
+  @if ($type == 'secondary-text')
+    height: 40px
+    background-color: transparent
+    color: $cAccentBlue
+
+    &:disabled
+      color: $cTextDisabled
+
+    &:hover:not(:disabled)
+      color: $cAccentBlueHover
+
+    &:active:not(:disabled)
+      color: $cAccentBlueActive
+
+  @if ($type == 'text-mini')
+    border: none
+    color: $cAccent
+    background-color: transparent
+
+    &::before
+      +Size(100%)
+      +Transition((opacity))
+
+      content: ''
+      display: block
+
+      position: absolute
+      top: 0
+      left: 0
+      opacity: 0
+      z-index: 2
+
+      background-color: rgba(#FFFFFF, .2)
+
+    &:disabled
+      color: $cTextDisabled
+
+    &:hover:not(:disabled)
+      &::before
+        opacity: 1
+
+  @if ($type == 'secondary-text-mini')
+    border: none
+    color: $cAccentBlue
+    background-color: transparent
+
+    &:disabled
+      color: $cTextDisabled
+
+    &:hover:not(:disabled)
+      color: $cAccentBlueHover
+
+    &:active:not(:disabled)
+      color: $cAccentBlueActive
+
+=ButtonIcon ()
+  +ButtonBase()
+  +Size(24px)
+  border: none
+  background: none
+  border-radius: 0
+
+  &:hover:not(:disabled), 
+  &:focus:not(:disabled)
+    color: $cTextMain
+
+  &:disabled
+    background: none
+    border: none
+    color: $cText3
+    cursor: no-drop
+
+=ListReset ()
+  list-style: none
+  padding: 0
+
+  li
+    margin: 0
+
+=Badge ()
+  +TextHug()
+  +Size(20px)
+  display: inline-flex
+  justify-content: center
+  align-items: center
+  background-color: $cError
+  border-radius: 50%
+
+=Transition($props, $duration: (.3s, .15s), $hoverState: true)
+  $transition: null
+  $length: length($props)
+
+  @for $i from 1 through $length
+    $transition: $transition nth($props, $i) nth($duration, 1)#{if($i != $length, ',', '')}
+
+  transition: $transition
+
+  @if ($hoverState)
+    &:hover:not(:disabled)
+      @for $i from 1 through $length
+        $transition: $transition nth($props, $i) nth($duration, 2)#{if($i != $length, ',', '')}
+
+      transition: $transition
+
+=PageLayoutContainer($flex: true)
+  @if $flex
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+  width: 100%
+  max-width: $sMWContainer
+  padding: 
+    top: 12px 
+    bottom: 12px 
+    left: 15px
+    right: 15px
+
+  @media screen and (min-width: 1200px)
+    padding: 
+      top: 12px 
+      bottom: 12px 
+      left: 80px
+      right: 80px
+
+=ContentContainer()
+  +Size(100%, auto)
+  max-width: 730px

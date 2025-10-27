@@ -1,0 +1,441 @@
+.field
+  &:focus-visible
+    outline: none
+
+  &--error
+    .field__group
+      // border-color: $cError
+      border-color: var(--base-color)
+
+  &:not(.field--active):not(.field--selected-option):not(.field--horizontal)
+    .field__label
+      font-size: 15px
+      line-height: 20px
+
+  &--active
+    &:not(.field--checkbox):not(.field--radio):not(.field--horizontal)
+      .field__label
+        +Transition((font-size, line-height, transform, top), (.3s), false)
+        font-size: 13px
+        line-height: 16px
+        top: 0
+        transform: translateY(4px)
+
+      .field__input,
+      .field__textarea
+        opacity: 1
+        transition: opacity .15s
+    
+    &.field--checkbox:not(.field--disabled),
+    &.field--radio:not(.field--disabled)
+      .field__label, 
+      .field__label a
+        color: $cAccentBlueActive !important
+
+      .field__label
+        font-size: 15px
+        line-height: 20px
+
+    &.field--checkbox:not(.field--disabled)
+      .field__checkbox
+        border-color: $cAccentBlueActive !important
+
+        &--checked
+          background-color: $cAccentBlueActive !important
+
+
+    &.field--radio:not(.field--disabled)
+      .field__radio
+        border-color: $cAccentBlueActive !important
+
+    &.field--select .field__group
+      border: 1px solid $cAccent
+
+  &--disabled
+    .field__checkbox
+      border-color: $cTextDisabled
+
+      &--checked
+        background-color: $cTextDisabled
+
+    .field__radio
+      border-color: $cTextDisabled
+
+      &--selected
+        background-color: $cTextDisabled
+
+    .field__label
+      color: $cLabel
+
+    .field__label a
+      color: $cLabel !important
+
+  &--checkbox
+    .field__group
+      align-items: flex-start
+      padding: calc(24px - 8px) 16px 0
+      border: none
+      background: none
+
+    .field__label
+      pointer-events: auto
+      position: static
+      transform: initial
+      cursor: pointer
+
+    &:hover:not(.field--disabled)
+      .field__checkbox
+        border-color: $cAccentBlueHover
+
+        &--checked
+          background-color: $cAccentBlueHover
+
+      .field__label, 
+      .field__label a
+        color: $cAccentBlueHover
+
+  &--radio
+    display: inline-block
+    margin: 0 0 12px
+    cursor: pointer
+
+    .field__group
+      height: auto
+      align-items: flex-start
+      padding: 0 16px 0
+      border: none
+      background: none
+
+    .field__label
+      transform: initial
+      position: static
+      pointer-events: auto
+      color: $cLabel
+      cursor: pointer
+      padding-left: 8px
+
+    &:hover:not(.field--disabled)
+      .field__radio
+        border-color: $cAccentBlueHover
+
+      .field__label, 
+      .field__label a
+        color: $cAccentBlueHover
+
+  &--selected
+    .field__label
+      color: $cAccentBlue
+
+  &--popover
+    position: relative
+
+  &--select
+    position: relative
+
+  &--selected-option
+    .field__label
+      +Transition((font-size, line-height, transform, top), (.3s), false)
+      font-size: 13px
+      line-height: 16px
+      top: 0
+      transform: translateY(4px)
+
+    .field__selected-option
+      opacity: 1
+      transition: opacity .15s
+
+  &--pay-modal
+    .field__group
+      height: auto
+      padding: 0
+
+  &--horizontal
+    .field__group
+      height: auto
+      padding: 0
+      border: none
+
+    .field__control
+      flex-wrap: wrap
+      align-items: center
+
+      @media screen and (min-width: 768px)
+        flex-wrap: nowrap
+
+    .field__label
+      position: static
+      max-width: 100%
+      flex-shrink: 0
+      transform: none
+      margin-bottom: 8px
+
+      @media screen and (min-width: 768px)
+        max-width: 175px
+        font-size: 15px
+        line-height: 20px
+        margin-bottom: 0
+
+    .field__input
+      flex-shrink: 1
+      padding-top: 0
+      opacity: 1
+
+  &--no-label
+    .field__control
+      align-items: center
+
+    .field__input,
+    .field__textarea
+      font-size: 15px
+      line-height: 20px
+      opacity: 1
+
+    .field__input
+      padding-top: 0
+      text-align: center
+
+    .field__textarea
+      margin-top: 0
+      height: auto
+
+.field__group
+  +Size(100%, $sHug)
+  display: flex
+  align-items: center
+  border: 1px solid $cBorder
+  border-radius: 16px
+  padding: 6px 16px
+  background-color: $cBgMain
+
+.field__control
+  +Size(100%, 100%)
+  min-height: 100%
+  display: inline-flex
+  align-items: flex-end
+  position: relative
+  flex:
+    grow: 0
+    shrink: 1
+    basis: auto
+    wrap: wrap
+
+.field__label
+  +Transition((font-size, line-height, transform, top, color), (.3s), false)
+  +TextMain($cLabel)
+
+  display: inline-block
+  width: 100%
+  margin-bottom: 0
+  position: absolute
+  top: 0
+  left: 0
+  transform: translateY(50%)
+  pointer-events: none
+
+.field__input,
+.field__textarea
+  +Size(100%)
+  +TextMain($cTextMain)
+  display: inline-flex
+  margin-bottom: 0
+  background-color: transparent
+  border: none
+  opacity: 0
+  transition: opacity .3s
+  padding-top: (($sHug - 9 * 2) - 20px) // (field height - paddings) - line-height
+
+  &:focus-visible
+    outline: none
+
+  &[readonly]
+    cursor: default
+
+.field__input
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button
+    // display: none; // Crashes Chrome on hover
+    -webkit-appearance: none
+    margin: 0 // Apparently some margin are still there even though it's hidden
+
+  &[type="number"]
+    -moz-appearance: textfield // Firefox
+
+.field__textarea
+  box-sizing: content-box
+  height: calc(100% - 22px)
+  padding-top: 0
+  margin-top: 22px
+  resize: none
+
+.field__icon
+  +Size(24px)
+  max-width: 24px
+  flex:
+    grow: 0
+    shrink: 0
+    basis: 100%
+  color: $cIconNeutral
+  margin-left: 16px
+
+  &--hide
+    color: $cAccent
+
+.field__checkbox
+  +Transition((background-color, border-color))
+  +Size(16px)
+
+  display: flex
+  justify-content: center
+  align-items: center
+  flex-shrink: 0
+  margin: 3px 8px 0 0
+  border:
+    width: 1px
+    style: solid
+    color: $cIconNeutral
+    radius: 3px
+  position: relative
+  box-sizing: border-box
+
+  &--checked
+    border-color: $cAccentBlue
+    background-color: $cAccentBlue
+
+  .check
+    color: $cBase
+
+  input
+    opacity: 0
+    position: absolute
+    z-index: -1
+
+.field__radio
+  +Transition((background-color, border-color))
+  +Size(16px)
+
+  display: block
+  flex-shrink: 0
+  margin-top: 2px
+  border: 
+    width: 1px 
+    style: solid 
+    color: $cIconNeutral
+    radius: 50%
+  box-sizing: border-box
+
+  &--selected
+    border:
+      width: 5px
+      color: $cAccentBlue
+
+.field__selected-option
+  +Size(100%)
+  +TextMain($cTextMain)
+  white-space: nowrap
+  text-overflow: ellipsis
+
+  display: inline
+  overflow-x: hidden
+  background-color: transparent
+  border: none
+  opacity: 0
+  margin-bottom: 0
+  padding-top: (($sHug - 9 * 2) - 20px) // (field height - paddings) - line-height
+
+  transition: opacity .3s
+
+.field__chevron
+  color: $cIconNeutral
+
+.field__list-wrapper
+  +Size(100%, auto)
+  position: absolute
+  top: 100%
+  left: 0
+  z-index: 99
+  background: $cBgMain
+  box-shadow: 0px 8px 16px rgba(60, 80, 119, 0.16), 0px 4px 8px rgba(60, 80, 119, 0.08)
+  border-radius: 16px
+  padding: 8px 0
+
+.field__list
+  // +Size(100%)
+  width: 100%
+  // max-height: calc(40px * 6)
+
+.field__option
+  +TextMain()
+  +Transition((color))
+  padding: calc(20px / 2) 16px
+
+  // &:first-of-type
+  //   padding-top: 18px
+
+  // &:last-of-type
+  //   padding-bottom: 18px
+
+  &--custom
+    border-top: 1px solid $cBorder
+    padding: 12px 16px
+
+  &--select-all
+    +TextMini($cAccentBlue)
+    +Transition((color))
+    text-align: center
+    border-top: 1px solid $cBorder
+    padding: 12px 16px
+
+    &:hover
+      color: $cAccent
+      cursor: pointer
+
+  &:hover:not(&--custom)
+    color: $cAccent
+    cursor: pointer
+
+.field__button
+  flex-shrink: 0
+  margin-left: 16px
+
+.field__message
+  +TextMini()
+  margin: 4px 0 0
+  padding: 0 16px
+
+  &--error
+    color: $cError
+
+.field__popover
+  position: absolute
+  left: 50%
+  bottom: 0
+  transform: translate(-50%, calc(100% + 13px))
+  z-index: 100
+
+  @media screen and (min-width: map-get($bp, 'desktop-small'))
+    top: 0
+    right: -12px
+    left: auto
+    bottom: auto
+    transform: translate(calc(100% + 13px), -16px)
+
+.form-box__radioset
+  &--register, &--language
+    .form-box__radioset-group
+      display: block
+
+.form-box__radioset
+  &--language
+    .field--radio .field__group
+      padding: 0
+
+.form-box__radioset-label
+  +TextMain($cAccentBlue)
+  display: inline-block
+  margin-bottom: 12px
+
+.form-box__radioset-group
+  display: flex
+
+  &--vertical
+    flex-direction: column
